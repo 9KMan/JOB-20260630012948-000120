@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fieldops-acme
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: cd app && gunicorn dashboard:app
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: FLASK_SECRET
+        generateValue: true
